@@ -1,0 +1,14 @@
+[mod]
+name = "Riesenstadt"
+summary = "Lässt eine Stadt über 256x256 Zellen hinauswachsen: 512x512, 768x768, 1024x1024, Rechtecke wie 640x384, bis zur ganzen Region, und vereint die Städte einer Region zu einer Megastadt. Nur Städte, die größer als die Originalgrößen sind, tragen die Markierung der Mod und lassen sich im Originalspiel womöglich nicht öffnen; Spielstände in Originalgröße bleiben unberührt. Standardmäßig aus."
+
+[settings.large_city_tiles]
+label = "Städte über 256x256 Zellen erlauben"
+description = "Erlaubt der Region, eine Stadt zu platzieren, die einen beliebigen Block von Kleinstadt-Kacheln abdeckt, der größer ist als das ursprüngliche 4x4, von 8x8 (512x512 Zellen) bis 16x16 (1024x1024 Zellen)."
+
+[groups.cities]
+label = "Städte"
+
+[strings]
+"mega_city.button" = "Megastadt"
+"mega_city.confirm" = "Alle Städte dieser Region zu einer Megastadt vereinen? Vorher wird die Region gesichert."

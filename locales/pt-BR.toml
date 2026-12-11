@@ -1,0 +1,14 @@
+[mod]
+name = "Cidade Gigante"
+summary = "Permite que uma cidade cresça além de 256x256 células: 512x512, 768x768, 1024x1024, retângulos como 640x384, até a região inteira, e junta as cidades de uma região numa megacidade. Só as cidades maiores que os tamanhos originais levam a marca do mod e podem não abrir no jogo original; os jogos salvos de tamanhos originais não são alterados. Desativado por padrão."
+
+[settings.large_city_tiles]
+label = "Permitir cidades acima de 256x256 células"
+description = "Permite que a região receba uma cidade que cubra qualquer bloco de lotes de cidade pequena maior que o 4x4 original, de 8x8 (512x512 células) até 16x16 (1024x1024 células)."
+
+[groups.cities]
+label = "Cidades"
+
+[strings]
+"mega_city.button" = "Megacidade"
+"mega_city.confirm" = "Transformar todas as cidades desta região numa megacidade? Antes é feita uma cópia de segurança da região."

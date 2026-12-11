@@ -1,0 +1,14 @@
+[mod]
+name = "Giant City"
+summary = "Lets a city grow beyond 256x256 cells: 512x512, 768x768, 1024x1024, rectangles such as 640x384, up to the whole region, and merges a region's cities into one mega city. Only cities larger than the original sizes carry the mod's stamp and may not open in the original game; saves of original sizes stay untouched. Off by default."
+
+[settings.large_city_tiles]
+label = "Allow cities beyond 256x256 cells"
+description = "Lets the region place a city that covers any block of small-city tiles larger than the original 4x4, from 8x8 (512x512 cells) up to 16x16 (1024x1024 cells)."
+
+[groups.cities]
+label = "Cities"
+
+[strings]
+"mega_city.button" = "Mega City"
+"mega_city.confirm" = "Turn every city of this region into one mega city? The region is backed up first."

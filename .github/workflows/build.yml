@@ -1,0 +1,45 @@
+# Formatting, a warning-free build and the unit tests on the three systems Avenue supports, and the `.wasm` the
+# game loads. Both dependencies, `avenue-mod-api` 0.0.1 and `avenue-dbpf` 0.0.1, come from crates.io, pinned by
+# `Cargo.lock`; no engine checkout is needed.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: build, clippy and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo build --locked --all-targets
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked -- --test-threads=1
+
+  wasm:
+    name: build for wasm32-unknown-unknown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy --target wasm32-unknown-unknown && rustup default stable
+      - run: cargo clippy --locked --target wasm32-unknown-unknown --release -- -D warnings
+      - run: cargo build --locked --target wasm32-unknown-unknown --release
+      - run: test "$(head -c 4 target/wasm32-unknown-unknown/release/giant_city.wasm | od -An -tx1 | tr -d ' ')" = "0061736d"

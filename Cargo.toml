@@ -1,0 +1,66 @@
+[package]
+name = "giant_city"
+version = "0.0.1"
+edition = "2024"
+publish = false
+description = "WASM code mod: cities beyond 256x256 cells, up to the whole region, with the region converter that merges a block of cities into one giant city."
+license = "GPL-3.0-or-later"
+repository = "https://github.com/avenue-4/giant-city"
+homepage = "https://mods.avenue4.dev/mods/giant-city"
+readme = "README.md"
+
+[lib]
+# `cdylib` is the `.wasm` the game loads; `rlib` lets the native unit and parity tests link the crate.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Pure, wasm32-clean crates from crates.io (mod API 1.1, DBPF + RefPack). No engine crate, no libc, no threads. On
+# 0.0.x a caret requirement matches that exact version, and `Cargo.lock` pins the checksums.
+avenue-mod-api = "0.0.1"
+avenue-dbpf = "0.0.1"
+
+[dev-dependencies]
+toml = "1"
+
+[profile.release]
+# A small, deterministic `.wasm`: one codegen unit, full LTO, no unwinding tables.
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = "debuginfo"
+
+# Zero warnings under clippy's `all` and `pedantic` groups, as in the Avenue engine, and a doc comment on every
+# public item, which the registry's quality score measures.
+[lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+cast_lossless = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+# Exact float equality is what the stitch compares; the converter keeps the engine's arithmetic as written.
+float_cmp = "allow"
+suboptimal_flops = "allow"
+imprecise_flops = "allow"
+unreadable_literal = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+return_self_not_must_use = "allow"
+missing_panics_doc = "allow"
+missing_errors_doc = "allow"
+too_many_lines = "allow"
+too_many_arguments = "allow"
+many_single_char_names = "allow"
+similar_names = "allow"
+items_after_statements = "allow"
+wildcard_imports = "allow"
+# `assert!(x.is_empty())` states the check; the suggested `assert_eq!(x, [] as [T; 0])` needs the full type path.
+assert_is_empty = "allow"
+# The tests compare dotted TOML key paths (`settings.<key>.label`), not file names.
+case_sensitive_file_extension_comparisons = "allow"
+manual_midpoint = "allow"
+manual_clamp = "allow"

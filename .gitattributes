@@ -1,0 +1,2 @@
+# Text files are checked out with LF on every platform: the tests read mod.toml and the locale files byte for byte.
+* text=auto eol=lf

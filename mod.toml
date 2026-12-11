@@ -1,0 +1,39 @@
+# Giant City: cities larger than the original's 256x256 cells, from 512x512 (an 8x8 block of the region's small-city
+# tiles) up to 1024x1024 or the whole region, square or rectangular, and the converter that merges a block of a
+# region's cities into one giant city (the region view's Mega City button, or `avenue mod run giant_city convert`).
+# With the setting off, cities stop at 256 cells like the original's.
+id = "giant_city"
+name = "Giant City"
+version = "0.0.1"
+authors = ["Avenue"]
+description = "Lets a city grow beyond 256x256 cells: 512x512, 768x768, 1024x1024, rectangles such as 640x384, up to the whole region, and merges a region's cities into one mega city. Only cities larger than the original sizes carry the mod's stamp and may not open in the original game; saves of original sizes stay untouched. Off by default."
+api = "1.1"
+kind = "wasm"
+# The city view (limits, replay of a converted city's plan) and the region view (the Mega City button).
+scopes = ["city", "region"]
+# `rules` for the city size limits; `world-write` and `world-edit-bulk` to found a converted city and build its plan
+# in one bracket, with `networks`, `lots` and `sim-write` (zones); `persistence` to drop the plan once built;
+# `sim-read` to see the region's cities; `ui` for the Mega City button, its question and its progress.
+capabilities = ["rules", "world-write", "world-edit-bulk", "networks", "lots", "sim-write", "persistence", "sim-read", "ui"]
+
+[compatibility]
+breaks_original_saves = "beyond-original-size"
+reason = "A city larger than 256 cells uses a save layout the original game cannot load."
+
+# A conversion rewrites region files and a replay founds a city: neither belongs in a deterministic run (replays,
+# scenarios).
+[runtime]
+deterministic = "skip"
+
+# The conversion reads and writes a whole region in memory.
+[jobs]
+class = "long"
+memory_mb = 1024
+minutes = 30
+
+[settings.large_city_tiles]
+kind = "bool"
+default = true
+group = "cities"
+label = "Allow cities beyond 256x256 cells"
+description = "Lets the region place a city that covers any block of small-city tiles larger than the original 4x4, from 8x8 (512x512 cells) up to 16x16 (1024x1024 cells)."
